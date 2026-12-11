@@ -1,0 +1,51 @@
+{
+  "name": "@argszero/dsh-fs-list-tolerance",
+  "version": "0.1.0",
+  "description": "Keeps a directory listing alive when one child cannot be resolved: a self-referential link, a child behind a permission wall or an unreadable junction no longer fails the whole listing. Wraps the filesystem service's listDir; unresolved children appear as `other` with no version and every other child is the backend's own entry. Zero runtime dependencies, fail-open. Answers discussion #15361.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-alpha.4 <0.3.0 || >=0.3.0-alpha.1 <0.4.0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-fs-list-tolerance.git"
+  },
+  "homepage": "https://github.com/argszero/dsh-fs-list-tolerance#readme",
+  "bugs": {
+    "url": "https://github.com/argszero/dsh-fs-list-tolerance/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "filesystem",
+    "directory-listing",
+    "symlink"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.spec.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

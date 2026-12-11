@@ -1,0 +1,4 @@
+# One row: the wrapper installs itself on the filesystem service.
+- insert:
+    - id: fs-list-tolerance
+      name: '@argszero/dsh-fs-list-tolerance'
